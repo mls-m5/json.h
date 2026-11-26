@@ -6,7 +6,7 @@
 # add_subdirectory(lib/json.h)
 # target_link_libraries(your-application-name PUBLIC json)
 
-cmake_minimum_required(VERSION 3.23)
+cmake_minimum_required(VERSION 3.6)
 project(json.h)
 
 add_library(json INTERFACE)
