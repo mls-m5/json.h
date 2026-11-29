@@ -133,4 +133,22 @@ TEST_CASE("booleans") {
     ASSERT_EQ(y.value, "false");
 }
 
+TEST_CASE("trailing commas are allowed") {
+    auto json = Json::Parse("{\"a\": [1, 2,], \"b\": {\"c\": 1,},}");
+    ASSERT_EQ(json.type, Json::Object);
+    ASSERT_EQ(json.size(), 2);
+    ASSERT_EQ(json["a"].size(), 2);
+    ASSERT_EQ(json["b"]["c"].value, "1");
+
+    // A comma alone is still an error.
+    auto failed = false;
+    try {
+        Json::Parse("[,]");
+    }
+    catch (Json::ParsingError &) {
+        failed = true;
+    }
+    ASSERT_EQ(failed, true);
+}
+
 TEST_SUIT_END;

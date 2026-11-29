@@ -665,6 +665,9 @@ inline void Json::parse(std::istream &ss,
             }
             if (token.type == token.Coma) {
                 token = getNextToken(ss, pos);
+                if (token.type == token.EndBrace) {
+                    return; // A trailing comma is allowed
+                }
             }
             else {
                 throw ParsingError(
@@ -710,6 +713,9 @@ inline void Json::parse(std::istream &ss,
             }
             if (token.type == token.Coma) {
                 token = getNextToken(ss, pos);
+                if (token.type == token.EndBracket) {
+                    return; // A trailing comma is allowed
+                }
             }
             else {
                 throw ParsingError{
